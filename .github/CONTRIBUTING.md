@@ -37,7 +37,7 @@ Thank you for your interest in contributing to **TickMark**! This document provi
 
 ## 🚧 Getting Started
 
-We encourage developers to work on their own forks of the repository. This allows you to work on features or fixes without affecting the main codebase until your changes are ready to be merged.
+All work happens on branches of this repository — forks are not accepted. Create a feature branch for your changes; it stays isolated from the main codebase until it is reviewed and merged.
 
 ### 🌐 Deployment Environment
 
@@ -47,7 +47,7 @@ We do not have any deployment environments as the project is still in planning s
 
 The standard workflow for contributing is as follows:
 
-1. Fork the repository on GitHub and clone it to your local machine.
+1. Clone the repository to your local machine (ask a maintainer for write access if you don't have it).
 2. Install git hooks by running:
 
 ```bash
@@ -56,7 +56,7 @@ bash .githooks/install.sh
 
 3. Create a new branch for your feature or bug fix.
 4. Make your changes and commit them with clear, descriptive messages.
-5. Push your branch to your fork on GitHub.
+5. Push your branch to this repository on GitHub.
 6. Create a Pull Request (PR) against the repository's `dev` branch (not `main`).
 7. Wait for review and feedback from the maintainers, address any comments or suggestions.
 8. Once approved, your changes will be merged into the `dev` branch.
@@ -65,7 +65,7 @@ bash .githooks/install.sh
 
 > [!WARNING]
 > Please note that you will not be able to push directly to either the `dev` or `main` branches of the repository. All
-> PRs must be raised from a feature branch of your forked repository and target the `dev` branch. Direct PRs to `main` will be closed.
+> PRs must be raised from a feature branch of this repository (PRs from forks are rejected automatically) and target the `dev` branch. Direct PRs to `main` will be closed.
 
 ## 🛠️ Development Environment Setup
 
@@ -80,8 +80,8 @@ TickMark is a **Python/Streamlit** application. There is no separate frontend pr
 ### Setup
 
 ```bash
-# 1. Clone your fork
-git clone <your-fork-url>
+# 1. Clone the repository
+git clone https://github.com/achyu-dev/TickMark.git
 cd TickMark
 
 # 2. Install all dependencies (uv creates and manages the venv automatically)
@@ -241,7 +241,7 @@ Use [Conventional Commits](https://www.conventionalcommits.org/) to keep commit 
 
 ### 📤 Push and Open a Pull Request
 
-1. Push your branch to your fork:
+1. Push your branch to this repository:
    ```bash
    git push origin your-feature-name
    ```
@@ -254,7 +254,7 @@ Use [Conventional Commits](https://www.conventionalcommits.org/) to keep commit 
    * Link any related issues using `Closes #issue-number`
    * Add screenshots, terminal output, or examples if relevant
 
-After your PR is merged into `dev`, all pre-commit and CI checks will run automatically. Once approved, your PR will be merged into the `dev` branch. Changes will be promoted to production manually by authorized maintainers.
+After your PR is merged into `dev`, all pre-commit and CI checks will run automatically. Once approved, your PR will be merged into the `dev` branch. Changes are promoted from `dev` to `main` manually by maintainers via the **Promote to Production** workflow.
 
 ## ❓ Need Help?
 
