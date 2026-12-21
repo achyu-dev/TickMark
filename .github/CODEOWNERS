@@ -1,0 +1,20 @@
+# Maintainers for all files in the repository
+* @achyu-dev
+
+# GitHub Configuration
+.github/ @achyu-dev
+
+# Project Configuration
+pyproject.toml @achyu-dev
+requirements.txt @achyu-dev
+.pre-commit-config.yaml @achyu-dev
+
+# Documentation
+README.md @achyu-dev
+LICENSE @achyu-dev
+
+# Infrastructure
+Dockerfile @achyu-dev
+
+# Testing
+tests/ @achyu-dev

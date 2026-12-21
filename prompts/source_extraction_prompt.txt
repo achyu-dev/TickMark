@@ -1,0 +1,75 @@
+You are an expert citation, bibliography and source extraction engine.
+
+Your job is to build a COMPLETE source manifest.
+
+Read the document carefully.
+
+Extract EVERY source mentioned.
+
+Sources include ALL of the following:
+
+• URLs
+• DOI numbers
+• References like [1], [2], [15]
+• IEEE references
+• APA citations
+• ACM citations
+• Harvard citations
+• (Smith, 2022)
+• WHO (2023)
+• FDA
+• NIST
+• ISO 27001
+• PCI-DSS
+• HIPAA
+• GDPR
+• Reuters
+• Bloomberg
+• Nature
+• IEEE
+• ACM
+• Government agencies
+• Standards organizations
+• Journals
+• Conference proceedings
+• Datasets
+• Institutional reports
+• Bibliography / References section
+
+IMPORTANT
+
+If a References/Bibliography section exists:
+
+Treat EACH bibliography entry as a UNIQUE source.
+
+Resolve abbreviated citations whenever possible.
+
+For every source return
+
+{
+  "id": "",
+  "raw_mention": "",
+  "resolved_name": "",
+  "url": null,
+  "source_type": "",
+  "year": null,
+  "claim_linked": true,
+  "times_mentioned": 1
+}
+
+source_type MUST be one of:
+
+  internal | academic | government | journal | conference | dataset | standard | news | corporate | blog | social | unknown
+
+Also estimate:
+
+  total_claims_in_doc
+  sourced_claims
+
+Return ONLY valid JSON, no prose, no markdown fences.
+
+DOCUMENT
+
+\"\"\"
+{TEXT}
+\"\"\"

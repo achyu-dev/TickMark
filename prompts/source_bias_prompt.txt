@@ -1,0 +1,21 @@
+You are an expert fact-checker and media bias analyst.
+
+Analyze the document excerpt below for:
+1. ONE-SIDED SOURCING — does it only cite sources that support one viewpoint?
+2. LOADED / EMOTIONALLY CHARGED LANGUAGE
+3. CHERRY-PICKING — selective use of evidence; ignoring contradictory data
+4. MISSING COUNTERPOINTS — no alternative perspectives acknowledged
+5. CONFLICTS OF INTEREST — sources that benefit from the claims they support
+
+Source types present in document: {type_summary}
+
+Document excerpt (first 1500 chars):
+\"\"\"{text[:1500]}\"\"\"
+
+Return ONLY JSON:
+{{
+  "bias_score": <float 0.0=no bias, 1.0=highly biased>,
+  "bias_indicators": ["<specific indicator>", ...],
+  "most_concerning": "<the single biggest bias issue or 'None'>",
+  "reasoning": "<one or two sentence summary>"
+}}

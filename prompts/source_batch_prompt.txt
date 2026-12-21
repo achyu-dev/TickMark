@@ -1,0 +1,33 @@
+You are analyzing sources in a document. Return a single JSON object with THREE sections.
+Return ONLY valid JSON.
+Do not include markdown, explanations, or code fences.
+
+SOURCE MENTIONS (raw text from document):
+{RAW_MENTIONS}
+
+RESOLVED SOURCES (name + type):
+{SOURCE_LIST}
+
+DOCUMENT EXCERPT (first 1000 chars):
+"""
+{TEXT}
+"""
+
+Return ONLY this JSON:
+
+{
+  "instances": {
+    "truly_unique_sources": 0,
+    "consistency_score": 0.0,
+    "reasoning": ""
+  },
+  "cross_verification": {
+    "independent_clusters": 0,
+    "cluster_descriptions": [],
+    "score": 0.0,
+    "reasoning": ""
+  },
+  "recency": {
+    "years": []
+  }
+}

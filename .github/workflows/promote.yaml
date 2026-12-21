@@ -1,0 +1,48 @@
+name: Promote to Production
+
+# Promotes the current state of `dev` to `main`, keeping both branches in sync.
+# Run manually from the Actions tab.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: promote-to-production
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+
+      - name: Fast-forward main to dev
+        run: |
+          git fetch origin main dev
+          git checkout -B main origin/main
+
+          if git merge-base --is-ancestor origin/dev origin/main; then
+            echo "✅ main already contains dev — nothing to promote."
+            exit 0
+          fi
+
+          if ! git merge --ff-only origin/dev; then
+            echo "❌ main has diverged from dev (it has commits dev lacks)."
+            echo "   Merge main back into dev first, then re-run this workflow."
+            exit 1
+          fi
+
+          git push origin main
+          echo "🚀 Promoted dev ($(git rev-parse --short origin/dev)) to main."

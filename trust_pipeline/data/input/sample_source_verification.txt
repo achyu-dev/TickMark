@@ -1,0 +1,19 @@
+VeritasAI Source Verification Test
+
+Valid URLs
+https://nasscom.in
+https://www.python.org
+
+Broken URL
+https://example.invalid
+
+Possible DOI
+10.1038/nature12373
+
+References
+NASSCOM GCC Report 2025
+IDC GCC Industry Report 2024
+OpenAI Technical Report GPT-4
+
+Invalid Reference
+ABC XYZ

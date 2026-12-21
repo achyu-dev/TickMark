@@ -1,0 +1,1 @@
+"""Scoring result models."""

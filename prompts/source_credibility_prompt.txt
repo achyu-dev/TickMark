@@ -1,0 +1,14 @@
+You are a credibility evaluator. Rate the overall credibility of these sources
+found in an AI-generated document.
+
+Sources:
+{json.dumps(names_sample, indent=2)}
+
+Document excerpt:
+\"\"\"{text[:600]}\"\"\"
+
+Score from 0.0 (very low credibility) to 1.0 (highly credible).
+Consider: authority, independence, peer-review status, journalistic standards.
+
+Return ONLY JSON:
+{{"score": <float>, "reasoning": "<one sentence>"}}"""
